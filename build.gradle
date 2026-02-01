@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.10'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+description = 'Wedding_Invitation_Backend'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // 1. 웹 서버 기능 (필수: 이게 있어야 React랑 통신 가능)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // 2. 데이터베이스 처리 (필수: JPA)
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // 3. MySQL 드라이버 (필수: DB 연결용)
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // 4. Lombok (추천: 코드 짤 때 getter/setter 자동생성 등 편의 기능)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
